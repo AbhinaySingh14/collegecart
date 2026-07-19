@@ -1,0 +1,84 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - heading "Page not found (404)" [level=1] [ref=f7e3]
+    - table [ref=f7e4]:
+      - rowgroup [ref=f7e5]:
+        - row [ref=f7e6]:
+          - rowheader "Request Method:" [ref=f7e7]
+          - cell "GET" [ref=f7e8]
+        - row [ref=f7e9]:
+          - rowheader "Request URL:" [ref=f7e10]
+          - cell "http://127.0.0.1:8080/listing/create/" [ref=f7e11]
+  - main [ref=f7e12]:
+    - paragraph [ref=f7e13]:
+      - text: Using the URLconf defined in
+      - code [ref=f7e14]: collegecart.urls
+      - text: ", Django tried these URL patterns, in this order:"
+    - list [ref=f7e15]:
+      - listitem [ref=f7e16]:
+        - code [ref=f7e17]: admin/
+      - listitem [ref=f7e18]:
+        - code [ref=f7e19]: accounts/
+      - listitem [ref=f7e20]:
+        - code
+        - code [ref=f7e21]: "[name='home']"
+      - listitem [ref=f7e22]:
+        - code
+        - code [ref=f7e23]: listing/new/ [name='create_listing']
+      - listitem [ref=f7e24]:
+        - code
+        - code [ref=f7e25]: listing/<int:pk>/ [name='product_detail']
+      - listitem [ref=f7e26]:
+        - code
+        - code [ref=f7e27]: my-listings/ [name='my_listings']
+      - listitem [ref=f7e28]:
+        - code
+        - code [ref=f7e29]: listing/<int:pk>/edit/ [name='edit_listing']
+      - listitem [ref=f7e30]:
+        - code
+        - code [ref=f7e31]: listing/<int:pk>/delete/ [name='delete_listing']
+      - listitem [ref=f7e32]:
+        - code
+        - code [ref=f7e33]: listing/<int:pk>/toggle-sold/ [name='toggle_sold']
+      - listitem [ref=f7e34]:
+        - code
+        - code [ref=f7e35]: safety-tips/ [name='safety_tips']
+      - listitem [ref=f7e36]:
+        - code
+        - code [ref=f7e37]: demands/ [name='demands']
+      - listitem [ref=f7e38]:
+        - code
+        - code [ref=f7e39]: demand/new/ [name='create_demand']
+      - listitem [ref=f7e40]:
+        - code
+        - code [ref=f7e41]: demand/<int:pk>/fulfill/ [name='fulfill_demand']
+      - listitem [ref=f7e42]:
+        - code
+        - code [ref=f7e43]: demand/<int:pk>/delete/ [name='delete_demand']
+      - listitem [ref=f7e44]:
+        - code
+        - code [ref=f7e45]: auctions/ [name='auctions']
+      - listitem [ref=f7e46]:
+        - code
+        - code [ref=f7e47]: auction/new/ [name='create_auction']
+      - listitem [ref=f7e48]:
+        - code
+        - code [ref=f7e49]: auction/<int:pk>/ [name='auction_detail']
+      - listitem [ref=f7e50]:
+        - code
+        - code [ref=f7e51]: auction/<int:pk>/bid/ [name='place_bid']
+      - listitem [ref=f7e52]:
+        - code [ref=f7e53]: messages/
+      - listitem [ref=f7e54]:
+        - code [ref=f7e55]: ^media/(?P<path>.*)$
+    - paragraph [ref=f7e56]:
+      - text: The current path,
+      - code [ref=f7e57]: listing/create/
+      - text: ", didn’t match any of these."
+  - contentinfo [ref=f7e58]:
+    - paragraph [ref=f7e59]:
+      - text: You’re seeing this error because you have
+      - code [ref=f7e60]: DEBUG = True
+      - text: in your Django settings file. Change that to
+      - code [ref=f7e61]: "False"
+      - text: ", and Django will display a standard 404 page."

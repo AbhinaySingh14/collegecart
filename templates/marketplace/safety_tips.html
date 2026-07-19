@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Safety Tips - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="mb-4">
+            <h2 class="fw-bold">🛡️ Safety Tips</h2>
+            <p class="text-muted">Stay safe while buying and selling on campus. Follow these guidelines.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">💰</div>
+                    <h5 class="fw-bold">Never Pay Before Receiving</h5>
+                    <p class="text-muted small mb-0">Do not make advance payments or deposits. All transactions should be done in-person when you receive the item. If a seller asks for money upfront, it's a scam.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">📍</div>
+                    <h5 class="fw-bold">Meet in Public Places</h5>
+                    <p class="text-muted small mb-0">Always meet in a well-lit, public location on campus — the library, student center, or cafeteria. Never invite strangers to your dorm or home.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">👤</div>
+                    <h5 class="fw-bold">Check Seller Profiles</h5>
+                    <p class="text-muted small mb-0">View the seller's profile and check their student ID before completing a transaction. Only transact with verified college students.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">📸</div>
+                    <h5 class="fw-bold">Inspect Before Buying</h5>
+                    <p class="text-muted small mb-0">Always inspect the item in person before paying. Check for damage, test electronics, and make sure the condition matches the listing description.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">💬</div>
+                    <h5 class="fw-bold">Keep Conversations on GBPIET Mart</h5>
+                    <p class="text-muted small mb-0">Message through the platform so there's a record of your conversation. If something goes wrong, we can help investigate.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">🚩</div>
+                    <h5 class="fw-bold">Report Suspicious Activity</h5>
+                    <p class="text-muted small mb-0">If a listing or user seems suspicious, report it immediately. Contact the admin team — we're here to keep the marketplace safe for everyone.</p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">🔒</div>
+                    <h5 class="fw-bold">Protect Personal Information</h5>
+                    <p class="text-muted small mb-0">Never share your password, OTP, bank details, or personal addresses. GBPIET Mart will never ask for this information.</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="col-md-6">
+                <div class="form-card h-100">
+                    <div class="emoji-icon mb-3">🤝</div>
+                    <h5 class="fw-bold">Bring a Friend</h5>
+                    <p class="text-muted small mb-0">When meeting someone for the first time to buy or sell, bring a friend along. There's safety in numbers.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 p-4" style="background:var(--primary-50);border-radius:var(--radius-lg);">
+            <h5 class="fw-bold">Need help?</h5>
+            <p class="text-muted mb-2">If you've encountered an issue or need to report a problem, reach out to the admin team.</p>
+            <a href="{% url 'messaging:contact_admin' %}" class="btn btn--outline primary">Contact Admin →</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

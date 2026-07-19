@@ -1,0 +1,132 @@
+- generic [ref=f4e1]:
+  - navigation [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "GM GBPIET Mart" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e5]: GM
+        - text: GBPIET Mart
+      - button "Toggle navigation" [expanded] [active] [ref=f4e6] [cursor=pointer]
+      - list [ref=f4e94]:
+        - listitem [ref=f4e95]:
+          - link "Login" [ref=f4e96] [cursor=pointer]:
+            - /url: /accounts/login/
+        - listitem [ref=f4e100]:
+          - link "Register" [ref=f4e101] [cursor=pointer]:
+            - /url: /accounts/register/
+  - main [ref=f4e10]:
+    - generic [ref=f4e11]:
+      - heading "GBPIET Mart" [level=1] [ref=f4e12]
+      - paragraph [ref=f4e13]: A simple campus marketplace where students can list items, browse what others are selling, and contact each other directly.
+      - link "Create an account" [ref=f4e14] [cursor=pointer]:
+        - /url: /accounts/register/
+    - generic [ref=f4e15]:
+      - textbox "Search by item name" [ref=f4e16]
+      - button "Search" [ref=f4e17] [cursor=pointer]
+    - generic [ref=f4e18]:
+      - link "All" [ref=f4e19] [cursor=pointer]:
+        - /url: /
+      - link "ELECTRONICS" [ref=f4e20] [cursor=pointer]:
+        - /url: "?category=electronics"
+      - link "CLOTHING" [ref=f4e21] [cursor=pointer]:
+        - /url: "?category=clothing"
+      - link "FOOTWEAR" [ref=f4e22] [cursor=pointer]:
+        - /url: "?category=footwear"
+      - link "SPORT AND FITNESS" [ref=f4e23] [cursor=pointer]:
+        - /url: "?category=sport-and-fitness"
+      - link "HOSTEL ESSENTIALS" [ref=f4e24] [cursor=pointer]:
+        - /url: "?category=hostel-essentials"
+      - link "BOOKS AND NOTES" [ref=f4e25] [cursor=pointer]:
+        - /url: "?category=books-and-notes"
+      - link "OTHER" [ref=f4e26] [cursor=pointer]:
+        - /url: "?category=other"
+      - link "STATIONERY" [ref=f4e27] [cursor=pointer]:
+        - /url: "?category=stationery"
+    - generic [ref=f4e29]:
+      - heading "Recent listings" [level=2] [ref=f4e30]
+      - text: 2 listings found
+    - generic [ref=f4e31]:
+      - generic [ref=f4e32]:
+        - link "No image New" [ref=f4e33] [cursor=pointer]:
+          - /url: /listing/4/
+          - generic [ref=f4e34]:
+            - generic [ref=f4e35]: No image
+            - generic [ref=f4e36]: New
+        - generic [ref=f4e37]:
+          - generic [ref=f4e38]: CLOTHING
+          - heading [level=5] [ref=f4e39]:
+            - link "hgf" [ref=f4e40] [cursor=pointer]:
+              - /url: /listing/4/
+          - generic [ref=f4e41]: ₹5675.00
+        - generic [ref=f4e42]:
+          - generic [ref=f4e43]:
+            - generic [ref=f4e44]: A
+            - text: Abhinay Singh
+          - generic [ref=f4e45]: 1 day, 21 hours ago
+      - generic [ref=f4e46]:
+        - link "JEANS New" [ref=f4e47] [cursor=pointer]:
+          - /url: /listing/1/
+          - generic [ref=f4e48]:
+            - img "JEANS" [ref=f4e49]
+            - generic [ref=f4e50]: New
+        - generic [ref=f4e51]:
+          - generic [ref=f4e52]: CLOTHING
+          - heading [level=5] [ref=f4e53]:
+            - link "JEANS" [ref=f4e54] [cursor=pointer]:
+              - /url: /listing/1/
+          - generic [ref=f4e55]: ₹800.00
+        - generic [ref=f4e56]:
+          - generic [ref=f4e57]:
+            - generic [ref=f4e58]: A
+            - text: Abhinay Singh
+          - generic [ref=f4e59]: 4 days, 5 hours ago
+  - contentinfo [ref=f4e60]:
+    - generic [ref=f4e61]:
+      - generic [ref=f4e62]:
+        - generic [ref=f4e63]:
+          - heading "GBPIET Mart" [level=6] [ref=f4e64]
+          - paragraph [ref=f4e65]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=f4e66]:
+          - heading "Browse" [level=6] [ref=f4e67]
+          - link "All Listings" [ref=f4e68] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=f4e69] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=f4e70] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=f4e71] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=f4e72]:
+          - heading "Account" [level=6] [ref=f4e73]
+          - link "Login" [ref=f4e74] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Register" [ref=f4e75] [cursor=pointer]:
+            - /url: /accounts/register/
+        - generic [ref=f4e76]:
+          - heading "Categories" [level=6] [ref=f4e77]
+          - link "All Listings" [ref=f4e78] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=f4e79] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=f4e80] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=f4e81] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=f4e82] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=f4e83] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=f4e84] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=f4e85] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=f4e86] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=f4e87]:
+          - heading "Safety" [level=6] [ref=f4e88]
+          - link "Safety Tips" [ref=f4e89] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=f4e90] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+          - link "Contact Admin" [ref=f4e91] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+      - generic [ref=f4e92]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.

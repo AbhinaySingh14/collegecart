@@ -1,0 +1,245 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "GM GBPIET Mart" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e5]: GM
+        - text: GBPIET Mart
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link "Auctions" [ref=e9] [cursor=pointer]:
+            - /url: /auctions/
+        - listitem [ref=e13]:
+          - link "Requests" [ref=e14] [cursor=pointer]:
+            - /url: /demands/
+        - listitem [ref=e17]:
+          - link "Listings" [ref=e18] [cursor=pointer]:
+            - /url: /my-listings/
+        - listitem [ref=e24]:
+          - link "Profile" [ref=e25] [cursor=pointer]:
+            - /url: /accounts/profile/
+        - listitem [ref=e29]:
+          - link "Logout" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/logout/
+        - listitem [ref=e34]
+        - listitem [ref=e35]:
+          - link "Post a listing" [ref=e36] [cursor=pointer]:
+            - /url: /listing/new/
+  - main [ref=e38]:
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e42]: GBPIET Campus · Students Only
+        - heading "Buy and sell on campus" [level=1] [ref=e43]: Buy and sellon campus
+        - paragraph [ref=e44]: List your items, find what you need, and message sellers directly — no middlemen, no fees.
+        - generic [ref=e45]:
+          - link "Post a listing" [ref=e46] [cursor=pointer]:
+            - /url: /listing/new/
+          - link "Browse listings" [ref=e48] [cursor=pointer]:
+            - /url: "#listings"
+        - generic [ref=e49]:
+          - generic [ref=e50]: Free to list
+          - generic [ref=e54]: ·
+          - generic [ref=e55]: GBPIET students only
+          - generic [ref=e61]: ·
+          - generic [ref=e62]: Direct messaging
+      - generic [ref=e65]: ₹ ···
+    - generic [ref=e78]:
+      - textbox "Search by item name" [ref=e79]
+      - button "Search" [ref=e80] [cursor=pointer]
+    - generic [ref=e81]:
+      - link "All" [ref=e82] [cursor=pointer]:
+        - /url: /
+      - link "ELECTRONICS" [ref=e83] [cursor=pointer]:
+        - /url: "?category=electronics"
+      - link "CLOTHING" [ref=e84] [cursor=pointer]:
+        - /url: "?category=clothing"
+      - link "FOOTWEAR" [ref=e85] [cursor=pointer]:
+        - /url: "?category=footwear"
+      - link "SPORT AND FITNESS" [ref=e86] [cursor=pointer]:
+        - /url: "?category=sport-and-fitness"
+      - link "HOSTEL ESSENTIALS" [ref=e87] [cursor=pointer]:
+        - /url: "?category=hostel-essentials"
+      - link "BOOKS AND NOTES" [ref=e88] [cursor=pointer]:
+        - /url: "?category=books-and-notes"
+      - link "OTHER" [ref=e89] [cursor=pointer]:
+        - /url: "?category=other"
+      - link "STATIONERY" [ref=e90] [cursor=pointer]:
+        - /url: "?category=stationery"
+    - generic [ref=e92]:
+      - heading "Recent listings" [level=2] [ref=e93]
+      - text: 7 listings found
+    - generic [ref=e94]:
+      - generic [ref=e95]:
+        - link "asfasd New" [ref=e96] [cursor=pointer]:
+          - /url: /listing/9/
+          - generic [ref=e97]:
+            - img "asfasd" [ref=e98]
+            - generic [ref=e99]: New
+        - generic [ref=e100]:
+          - generic [ref=e101]: ELECTRONICS
+          - heading [level=5] [ref=e102]:
+            - link "asfasd" [ref=e103] [cursor=pointer]:
+              - /url: /listing/9/
+          - generic [ref=e104]: ₹23234.00
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - generic [ref=e107]: A
+            - text: Abhinay Singh
+          - generic [ref=e108]: 15 hours ago
+      - generic [ref=e109]:
+        - link "Test New" [ref=e110] [cursor=pointer]:
+          - /url: /listing/8/
+          - generic [ref=e111]:
+            - img "Test" [ref=e112]
+            - generic [ref=e113]: New
+        - generic [ref=e114]:
+          - generic [ref=e115]: CLOTHING
+          - heading [level=5] [ref=e116]:
+            - link "Test" [ref=e117] [cursor=pointer]:
+              - /url: /listing/8/
+          - generic [ref=e118]: ₹100.00
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - generic [ref=e121]: A
+            - text: Abhinay Singh
+          - generic [ref=e122]: 15 hours, 5 minutes ago
+      - generic [ref=e123]:
+        - link "Test Book New" [ref=e124] [cursor=pointer]:
+          - /url: /listing/7/
+          - generic [ref=e125]:
+            - img "Test Book" [ref=e126]
+            - generic [ref=e127]: New
+        - generic [ref=e128]:
+          - generic [ref=e129]: ELECTRONICS
+          - heading [level=5] [ref=e130]:
+            - link "Test Book" [ref=e131] [cursor=pointer]:
+              - /url: /listing/7/
+          - generic [ref=e132]: ₹500.00
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - generic [ref=e135]: A
+            - text: Abhinay Singh
+          - generic [ref=e136]: 15 hours, 23 minutes ago
+      - generic [ref=e137]:
+        - link "No image New" [ref=e138] [cursor=pointer]:
+          - /url: /listing/6/
+          - generic [ref=e139]:
+            - generic [ref=e140]: No image
+            - generic [ref=e141]: New
+        - generic [ref=e142]:
+          - generic [ref=e143]: CLOTHING
+          - heading [level=5] [ref=e144]:
+            - link "ghf" [ref=e145] [cursor=pointer]:
+              - /url: /listing/6/
+          - generic [ref=e146]: ₹432.00
+        - generic [ref=e147]:
+          - generic [ref=e148]:
+            - generic [ref=e149]: A
+            - text: Abhinay singh
+          - generic [ref=e150]: 18 hours, 23 minutes ago
+      - generic [ref=e151]:
+        - link "No image Used" [ref=e152] [cursor=pointer]:
+          - /url: /listing/5/
+          - generic [ref=e153]:
+            - generic [ref=e154]: No image
+            - generic [ref=e155]: Used
+        - generic [ref=e156]:
+          - generic [ref=e157]: OTHER
+          - heading [level=5] [ref=e158]:
+            - link "Uduv" [ref=e159] [cursor=pointer]:
+              - /url: /listing/5/
+          - generic [ref=e160]: ₹255.00
+        - generic [ref=e161]:
+          - generic [ref=e162]:
+            - generic [ref=e163]: A
+            - text: Ayush Singh
+          - generic [ref=e164]: 19 hours, 57 minutes ago
+      - generic [ref=e165]:
+        - link "hgf New" [ref=e166] [cursor=pointer]:
+          - /url: /listing/4/
+          - generic [ref=e167]:
+            - img "hgf" [ref=e168]
+            - generic [ref=e169]: New
+        - generic [ref=e170]:
+          - generic [ref=e171]: CLOTHING
+          - heading [level=5] [ref=e172]:
+            - link "hgf" [ref=e173] [cursor=pointer]:
+              - /url: /listing/4/
+          - generic [ref=e174]: ₹5675.00
+        - generic [ref=e175]:
+          - generic [ref=e176]:
+            - generic [ref=e177]: A
+            - text: Abhinay Singh
+          - generic [ref=e178]: 2 days, 17 hours ago
+      - generic [ref=e179]:
+        - link "JEANS New" [ref=e180] [cursor=pointer]:
+          - /url: /listing/1/
+          - generic [ref=e181]:
+            - img "JEANS" [ref=e182]
+            - generic [ref=e183]: New
+        - generic [ref=e184]:
+          - generic [ref=e185]: CLOTHING
+          - heading [level=5] [ref=e186]:
+            - link "JEANS" [ref=e187] [cursor=pointer]:
+              - /url: /listing/1/
+          - generic [ref=e188]: ₹900.00
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - generic [ref=e191]: A
+            - text: Abhinay Singh
+          - generic [ref=e192]: 5 days, 1 hour ago
+  - contentinfo [ref=e193]:
+    - generic [ref=e194]:
+      - generic [ref=e195]:
+        - generic [ref=e196]:
+          - heading "GBPIET Mart" [level=6] [ref=e197]
+          - paragraph [ref=e198]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=e199]:
+          - heading "Browse" [level=6] [ref=e200]
+          - link "All Listings" [ref=e201] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=e202] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=e203] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=e204] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=e205]:
+          - heading "Account" [level=6] [ref=e206]
+          - link "My Profile" [ref=e207] [cursor=pointer]:
+            - /url: /accounts/profile/
+          - link "My listings" [ref=e208] [cursor=pointer]:
+            - /url: /my-listings/
+          - link "Inbox" [ref=e209] [cursor=pointer]:
+            - /url: /messages/inbox/
+        - generic [ref=e210]:
+          - heading "Categories" [level=6] [ref=e211]
+          - link "All Listings" [ref=e212] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=e213] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=e214] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=e215] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=e216] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=e217] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=e218] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=e219] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=e220] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=e221]:
+          - heading "Safety" [level=6] [ref=e222]
+          - link "Safety Tips" [ref=e223] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=e224] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+          - link "Contact Admin" [ref=e225] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+      - generic [ref=e226]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.
+  - link [ref=e227] [cursor=pointer]:
+    - /url: /messages/inbox/

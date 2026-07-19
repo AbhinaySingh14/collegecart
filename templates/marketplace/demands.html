@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Demands - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>What Students Need</h2>
+        <span class="subtitle">{{ demands|length }} request{{ demands|length|pluralize }}</span>
+    </div>
+    {% if user.is_authenticated %}
+    <a href="{% url 'marketplace:create_demand' %}" class="btn btn--outline primary">+ Post a Request</a>
+    {% endif %}
+</div>
+
+<div class="product-grid">
+    {% for demand in demands %}
+    <div class="product-card">
+        <div class="card-body">
+            <h5 class="card-title">{{ demand.title }}</h5>
+            <p class="card-desc">{{ demand.description|truncatewords:25 }}</p>
+            <div class="d-flex gap-3 align-items-center flex-wrap">
+                {% if demand.budget %}
+                <span class="card-price">₹{{ demand.budget }}</span>
+                {% endif %}
+                <span class="time-ago">{{ demand.created_at|timesince }} ago</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <span class="seller-name">
+                <span class="avatar-initials">{{ demand.requester.full_name|first|upper }}</span>
+                {{ demand.requester.full_name }}
+            </span>
+            <div class="d-flex gap-1 align-items-center">
+                {% if user.is_authenticated and user != demand.requester %}
+                <a href="{% url 'marketplace:fulfill_demand' demand.pk %}" class="btn btn--outline success btn--sm">I Can Help</a>
+                {% endif %}
+                {% if user.is_authenticated and user == demand.requester %}
+                <form method="POST" action="{% url 'marketplace:delete_demand' demand.pk %}" onsubmit="return confirm('Delete this demand?')">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--outline danger btn--sm">Delete</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    {% if user.is_authenticated %}
+    {% url 'marketplace:create_demand' as create_url %}
+    {% include 'partials/_empty_state.html' with variant='clipboard' extra_class='grid-span-full' title='No requests yet' text='Post what you need and let others help you find it.' cta_url=create_url cta_label='Post a Request' cta_plus=1 %}
+    {% else %}
+    {% url 'accounts:login' as login_url %}
+    {% include 'partials/_empty_state.html' with variant='clipboard' extra_class='grid-span-full' title='No requests yet' text='Post what you need and let others help you find it.' cta_url=login_url cta_label='Login to Post' %}
+    {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}

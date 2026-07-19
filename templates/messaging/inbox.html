@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load messaging_tags %}
+{% block title %}Inbox - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Inbox</h2>
+        <span class="subtitle">{{ conversations|length }} conversation{{ conversations|length|pluralize }}</span>
+    </div>
+</div>
+
+<div class="inbox-list">
+    {% for convo in conversations %}
+    <a href="{% url 'messaging:conversation' convo.pk %}" class="inbox-item {% if convo.pk|in_unread:unread_ids %}inbox-item-unread{% endif %}">
+        <div class="d-flex align-items-center gap-3">
+            <div class="position-relative">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:44px;height:44px;font-weight:var(--fw-bold);font-size:var(--text-base);">
+                    {% if request.user == convo.buyer %}
+                        {{ convo.seller.full_name|first|upper }}
+                    {% else %}
+                        {{ convo.buyer.full_name|first|upper }}
+                    {% endif %}
+                </div>
+                {% if convo.pk|in_unread:unread_ids %}
+                <span class="unread-dot"></span>
+                {% endif %}
+            </div>
+            <div class="inbox-info">
+                <h6 class="{% if convo.pk|in_unread:unread_ids %}fw-bold{% endif %}">
+                    {% if request.user == convo.buyer %}
+                        {{ convo.seller.full_name }}
+                    {% else %}
+                        {{ convo.buyer.full_name }}
+                    {% endif %}
+                </h6>
+                <small class="text-truncate d-block" style="max-width:320px;">
+                    {% with last=convo.messages.last %}
+                        {% if last %}{{ last.body }}{% else %}No messages yet{% endif %}
+                    {% endwith %}
+                </small>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {% if convo.pk|in_unread:unread_ids %}
+            <span class="unread-badge">New</span>
+            {% endif %}
+            <div class="inbox-date">{{ convo.created_at|date:"d M" }}</div>
+        </div>
+    </a>
+    {% empty %}
+    {% url 'marketplace:home' as home_url %}
+    {% include 'partials/_empty_state.html' with variant='chat' title='No conversations yet' text="When you contact a seller or a buyer messages you, it'll show up here." cta_url=home_url cta_label='Browse Listings' %}
+    {% endfor %}
+</div>
+{% endblock %}

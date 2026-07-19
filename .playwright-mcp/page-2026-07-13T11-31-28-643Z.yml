@@ -1,0 +1,131 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "GM GBPIET Mart" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e5]: GM
+        - text: GBPIET Mart
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link "Login" [ref=e9] [cursor=pointer]:
+            - /url: /accounts/login/
+        - listitem [ref=e15]:
+          - link "Register" [ref=e16] [cursor=pointer]:
+            - /url: /accounts/register/
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - heading "GBPIET Mart" [level=1] [ref=e24]
+      - paragraph [ref=e25]: A simple campus marketplace where students can list items, browse what others are selling, and contact each other directly.
+      - link "Create an account" [ref=e26] [cursor=pointer]:
+        - /url: /accounts/register/
+    - generic [ref=e27]:
+      - textbox "Search by item name" [ref=e28]
+      - button "Search" [ref=e29] [cursor=pointer]
+    - generic [ref=e30]:
+      - link "All" [ref=e31] [cursor=pointer]:
+        - /url: /
+      - link "ELECTRONICS" [ref=e32] [cursor=pointer]:
+        - /url: "?category=electronics"
+      - link "CLOTHING" [ref=e33] [cursor=pointer]:
+        - /url: "?category=clothing"
+      - link "FOOTWEAR" [ref=e34] [cursor=pointer]:
+        - /url: "?category=footwear"
+      - link "SPORT AND FITNESS" [ref=e35] [cursor=pointer]:
+        - /url: "?category=sport-and-fitness"
+      - link "HOSTEL ESSENTIALS" [ref=e36] [cursor=pointer]:
+        - /url: "?category=hostel-essentials"
+      - link "BOOKS AND NOTES" [ref=e37] [cursor=pointer]:
+        - /url: "?category=books-and-notes"
+      - link "OTHER" [ref=e38] [cursor=pointer]:
+        - /url: "?category=other"
+      - link "STATIONERY" [ref=e39] [cursor=pointer]:
+        - /url: "?category=stationery"
+    - generic [ref=e41]:
+      - heading "Recent listings" [level=2] [ref=e42]
+      - text: 2 listings found
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - link "No image New" [ref=e45] [cursor=pointer]:
+          - /url: /listing/4/
+          - generic [ref=e46]:
+            - generic [ref=e47]: No image
+            - generic [ref=e48]: New
+        - generic [ref=e49]:
+          - generic [ref=e50]: CLOTHING
+          - heading [level=5] [ref=e51]:
+            - link "hgf" [ref=e52] [cursor=pointer]:
+              - /url: /listing/4/
+          - generic [ref=e53]: ₹5675.00
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - generic [ref=e56]: A
+            - text: Abhinay Singh
+          - generic [ref=e57]: 1 day, 21 hours ago
+      - generic [ref=e58]:
+        - link "JEANS New" [ref=e59] [cursor=pointer]:
+          - /url: /listing/1/
+          - generic [ref=e60]:
+            - img "JEANS" [ref=e61]
+            - generic [ref=e62]: New
+        - generic [ref=e63]:
+          - generic [ref=e64]: CLOTHING
+          - heading [level=5] [ref=e65]:
+            - link "JEANS" [ref=e66] [cursor=pointer]:
+              - /url: /listing/1/
+          - generic [ref=e67]: ₹800.00
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]: A
+            - text: Abhinay Singh
+          - generic [ref=e71]: 4 days, 4 hours ago
+  - contentinfo [ref=e72]:
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - heading "GBPIET Mart" [level=6] [ref=e76]
+          - paragraph [ref=e77]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=e78]:
+          - heading "Browse" [level=6] [ref=e79]
+          - link "All Listings" [ref=e80] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=e81] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=e82] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=e83] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=e84]:
+          - heading "Account" [level=6] [ref=e85]
+          - link "Login" [ref=e86] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Register" [ref=e87] [cursor=pointer]:
+            - /url: /accounts/register/
+        - generic [ref=e88]:
+          - heading "Categories" [level=6] [ref=e89]
+          - link "All Listings" [ref=e90] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=e91] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=e92] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=e93] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=e94] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=e95] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=e96] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=e97] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=e98] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=e99]:
+          - heading "Safety" [level=6] [ref=e100]
+          - link "Safety Tips" [ref=e101] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=e102] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+          - link "Contact Admin" [ref=e103] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+      - generic [ref=e104]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.

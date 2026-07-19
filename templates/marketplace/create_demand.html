@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Post a Request - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="form-card">
+            <h2>📋 Post What You Need</h2>
+            <p class="text-muted small mb-4">Tell the campus what you're looking for — someone might have it!</p>
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title" class="form-control" required
+                           value="{{ form.title.value|default:'' }}" placeholder="e.g. Looking for a used laptop">
+                    {% if form.title.errors %}<div class="invalid-feedback d-block">{{ form.title.errors.0 }}</div>{% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="4" required
+                              placeholder="Describe what you need — condition, features, budget range...">{{ form.description.value|default:'' }}</textarea>
+                    {% if form.description.errors %}<div class="invalid-feedback d-block">{{ form.description.errors.0 }}</div>{% endif %}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Budget (₹) — optional</label>
+                    <input type="number" name="budget" class="form-control" step="0.01" min="0"
+                           value="{{ form.budget.value|default:'' }}" placeholder="e.g. 15000">
+                    {% if form.budget.errors %}<div class="invalid-feedback d-block">{{ form.budget.errors.0 }}</div>{% endif %}
+                </div>
+
+                <button type="submit" class="btn-submit">Post Request</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

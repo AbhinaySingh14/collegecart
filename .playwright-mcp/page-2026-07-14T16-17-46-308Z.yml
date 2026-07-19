@@ -1,0 +1,142 @@
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - link "GM GBPIET Mart" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: GM
+        - text: GBPIET Mart
+      - button "Toggle navigation" [ref=e7] [cursor=pointer]
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - heading "My Listings" [level=2] [ref=e14]
+        - text: 6 listings
+      - link "+ New Listing" [ref=e15] [cursor=pointer]:
+        - /url: /listing/new/
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e173]:
+          - img "dfsd" [ref=e18]
+          - generic [ref=e19]: Active
+        - generic [ref=e20]:
+          - heading "dfsd" [level=6] [ref=e21]
+          - generic [ref=e22]: ₹343.00
+          - generic [ref=e23]: Like New · 18 minutes ago
+        - generic [ref=e24]:
+          - link "Edit" [ref=e25] [cursor=pointer]:
+            - /url: /listing/10/edit/
+          - button "Mark Sold" [ref=e30] [cursor=pointer]
+          - button "Delete" [ref=e34] [cursor=pointer]
+      - generic [ref=e38]:
+        - generic [ref=e174]:
+          - img "asfasd" [ref=e39]
+          - generic [ref=e40]: Active
+        - generic [ref=e41]:
+          - heading "asfasd" [level=6] [ref=e42]
+          - generic [ref=e43]: ₹23234.00
+          - generic [ref=e44]: New · 23 hours, 16 minutes ago
+        - generic [ref=e45]:
+          - link "Edit" [ref=e46] [cursor=pointer]:
+            - /url: /listing/9/edit/
+          - button "Mark Sold" [ref=e51] [cursor=pointer]
+          - button "Delete" [ref=e55] [cursor=pointer]
+      - generic [ref=e59]:
+        - generic [ref=e175]:
+          - img "Test" [ref=e60]
+          - generic [ref=e61]: Active
+        - generic [ref=e62]:
+          - heading "Test" [level=6] [ref=e63]
+          - generic [ref=e64]: ₹100.00
+          - generic [ref=e65]: New · 23 hours, 20 minutes ago
+        - generic [ref=e66]:
+          - link "Edit" [ref=e67] [cursor=pointer]:
+            - /url: /listing/8/edit/
+          - button "Mark Sold" [ref=e72] [cursor=pointer]
+          - button "Delete" [ref=e76] [cursor=pointer]
+      - generic [ref=e80]:
+        - generic [ref=e176]:
+          - img "Test Book" [ref=e81]
+          - generic [ref=e82]: Active
+        - generic [ref=e83]:
+          - heading "Test Book" [level=6] [ref=e84]
+          - generic [ref=e85]: ₹500.00
+          - generic [ref=e86]: New · 23 hours, 38 minutes ago
+        - generic [ref=e87]:
+          - link "Edit" [ref=e88] [cursor=pointer]:
+            - /url: /listing/7/edit/
+          - button "Mark Sold" [ref=e93] [cursor=pointer]
+          - button "Delete" [ref=e97] [cursor=pointer]
+      - generic [ref=e101]:
+        - generic [ref=e177]:
+          - img "hgf" [ref=e102]
+          - generic [ref=e103]: Active
+        - generic [ref=e104]:
+          - heading "hgf" [level=6] [ref=e105]
+          - generic [ref=e106]: ₹5675.00
+          - generic [ref=e107]: New · 3 days, 1 hour ago
+        - generic [ref=e108]:
+          - link "Edit" [ref=e109] [cursor=pointer]:
+            - /url: /listing/4/edit/
+          - button "Mark Sold" [ref=e114] [cursor=pointer]
+          - button "Delete" [ref=e118] [cursor=pointer]
+      - generic [ref=e122]:
+        - generic [ref=e178]:
+          - img "JEANS" [ref=e123]
+          - generic [ref=e124]: Active
+        - generic [ref=e125]:
+          - heading "JEANS" [level=6] [ref=e126]
+          - generic [ref=e127]: ₹900.00
+          - generic [ref=e128]: New · 5 days, 9 hours ago
+        - generic [ref=e129]:
+          - link "Edit" [ref=e130] [cursor=pointer]:
+            - /url: /listing/1/edit/
+          - button "Mark Sold" [ref=e135] [cursor=pointer]
+          - button "Delete" [ref=e139] [cursor=pointer]
+    - dialog [active] [ref=e179]:
+      - generic [ref=e180]:
+        - generic [ref=e181]:
+          - heading "Delete Listing" [level=5] [ref=e182]
+          - button [ref=e183] [cursor=pointer]
+        - generic [ref=e184]:
+          - paragraph [ref=e189]: Delete "dfsd"?
+          - paragraph [ref=e190]: This cannot be undone.
+        - generic [ref=e191]:
+          - button "Cancel" [ref=e192] [cursor=pointer]
+          - button "Yes, Delete" [ref=e194] [cursor=pointer]
+  - contentinfo [ref=e143]:
+    - generic [ref=e144]:
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - generic [ref=e147]:
+            - generic [ref=e148]: GM
+            - generic [ref=e149]: GBPIET Mart
+          - paragraph [ref=e150]: A campus marketplace for students to buy, sell, and connect — directly, no middlemen.
+        - generic [ref=e151]:
+          - heading "Browse" [level=6] [ref=e152]
+          - link "All Listings" [ref=e153] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=e154] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Requests" [ref=e155] [cursor=pointer]:
+            - /url: /demands/
+        - generic [ref=e156]:
+          - heading "Account" [level=6] [ref=e157]
+          - link "My Profile" [ref=e158] [cursor=pointer]:
+            - /url: /accounts/profile/
+          - link "My Listings" [ref=e159] [cursor=pointer]:
+            - /url: /my-listings/
+          - link "Inbox" [ref=e160] [cursor=pointer]:
+            - /url: /messages/inbox/
+        - generic [ref=e161]:
+          - heading "Support" [level=6] [ref=e162]
+          - link "Safety Tips" [ref=e163] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Contact Admin" [ref=e164] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+      - generic [ref=e165]:
+        - generic [ref=e166]: © 2026 GBPIET Mart
+        - generic [ref=e167]: Built for student-to-student buying & selling
+  - link "Open inbox" [ref=e168] [cursor=pointer]:
+    - /url: /messages/inbox/

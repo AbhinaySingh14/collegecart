@@ -1,0 +1,41 @@
+{% comment %}
+Listing (product) card used in product grids.
+Params:
+  product     — the product object (required)
+  show_seller — render the seller footer (default True)
+  icon_size   — no-image placeholder icon size (default 32)
+{% endcomment %}
+<div class="product-card">
+    <a href="{% url 'marketplace:product_detail' product.pk %}" class="card-img-link">
+        <div class="card-img-wrap">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+            {% else %}
+                <div class="no-image">
+                    {% include 'partials/_icon_no_image.html' with size=icon_size|default:32 %}
+                    <span>No image</span>
+                </div>
+            {% endif %}
+            {% if not product.is_available %}
+                <div class="sold-overlay"><span class="sold-label">Sold</span></div>
+            {% endif %}
+            <span class="condition-badge condition--{{ product.condition }}">{{ product.get_condition_display }}</span>
+        </div>
+    </a>
+    <div class="card-body">
+        <div class="card-category">{{ product.category }}</div>
+        <h3 class="card-title">
+            <a href="{% url 'marketplace:product_detail' product.pk %}">{{ product.title }}</a>
+        </h3>
+        <div class="card-row">
+            <span class="card-price">₹{{ product.price }}</span>
+            <span class="time-ago">{{ product.created_at|timesince }} ago</span>
+        </div>
+    </div>
+    {% if show_seller|default_if_none:True %}
+    <div class="card-seller">
+        <span class="avatar-initials">{{ product.seller.full_name|first|upper }}</span>
+        <span class="seller-name-text">{{ product.seller.full_name }}</span>
+    </div>
+    {% endif %}
+</div>

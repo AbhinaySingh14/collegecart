@@ -1,0 +1,132 @@
+- generic [ref=f13e1]:
+  - navigation [ref=f13e2]:
+    - generic [ref=f13e3]:
+      - link "GM GBPIET Mart" [ref=f13e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f13e5]: GM
+        - text: GBPIET Mart
+      - list [ref=f13e7]:
+        - listitem [ref=f13e8]:
+          - link "Auctions" [ref=f13e9] [cursor=pointer]:
+            - /url: /auctions/
+        - listitem [ref=f13e13]:
+          - link "Requests" [ref=f13e14] [cursor=pointer]:
+            - /url: /demands/
+        - listitem [ref=f13e17]:
+          - link "Listings" [ref=f13e18] [cursor=pointer]:
+            - /url: /my-listings/
+        - listitem [ref=f13e24]:
+          - link "Profile" [ref=f13e25] [cursor=pointer]:
+            - /url: /accounts/profile/
+        - listitem [ref=f13e29]:
+          - link "Logout" [ref=f13e30] [cursor=pointer]:
+            - /url: /accounts/logout/
+        - listitem [ref=f13e34]
+        - listitem [ref=f13e35]:
+          - link "Post a listing" [ref=f13e36] [cursor=pointer]:
+            - /url: /listing/new/
+  - main [ref=f13e38]:
+    - generic [ref=f13e41]:
+      - heading "📸 Post a New Listing" [level=2] [ref=f13e42]
+      - generic [ref=f13e43]:
+        - generic [ref=f13e44]:
+          - generic [ref=f13e45]: Title
+          - textbox "e.g. Calculus Textbook" [ref=f13e46]: Debug Test Item
+        - generic [ref=f13e47]:
+          - generic [ref=f13e48]:
+            - generic [ref=f13e49]: Category
+            - combobox [ref=f13e50]:
+              - option "---------"
+              - option "ELECTRONICS" [selected]
+              - option "CLOTHING"
+              - option "FOOTWEAR"
+              - option "SPORT AND FITNESS"
+              - option "HOSTEL ESSENTIALS"
+              - option "BOOKS AND NOTES"
+              - option "OTHER"
+              - option "STATIONERY"
+          - generic [ref=f13e51]:
+            - generic [ref=f13e52]: Price (₹)
+            - spinbutton "0" [ref=f13e53]: "100"
+          - generic [ref=f13e54]:
+            - generic [ref=f13e55]: Condition
+            - combobox [ref=f13e56]:
+              - option "New" [selected]
+              - option "Like New"
+              - option "Used"
+        - generic [ref=f13e57]:
+          - generic [ref=f13e58]: Description
+          - textbox "Describe your item — condition, reason for selling, what's included..." [ref=f13e59]: Debug test description
+        - generic [ref=f13e60]: Photos (up to 3, max 10MB each)
+        - generic [ref=f13e61]:
+          - generic [ref=f13e62] [cursor=pointer]:
+            - generic:
+              - generic: +
+              - text: Add photo
+            - button "Choose File" [active] [ref=f13e63]
+          - generic [ref=f13e64] [cursor=pointer]:
+            - generic:
+              - generic: +
+              - text: Add photo
+            - button "Choose File" [ref=f13e65]
+          - generic [ref=f13e66] [cursor=pointer]:
+            - generic:
+              - generic: +
+              - text: Add photo
+            - button "Choose File" [ref=f13e67]
+        - button "Post Listing" [ref=f13e68] [cursor=pointer]
+  - contentinfo [ref=f13e69]:
+    - generic [ref=f13e70]:
+      - generic [ref=f13e71]:
+        - generic [ref=f13e72]:
+          - heading "GBPIET Mart" [level=6] [ref=f13e73]
+          - paragraph [ref=f13e74]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=f13e75]:
+          - heading "Browse" [level=6] [ref=f13e76]
+          - link "All Listings" [ref=f13e77] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=f13e78] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=f13e79] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=f13e80] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=f13e81]:
+          - heading "Account" [level=6] [ref=f13e82]
+          - link "My Profile" [ref=f13e83] [cursor=pointer]:
+            - /url: /accounts/profile/
+          - link "My listings" [ref=f13e84] [cursor=pointer]:
+            - /url: /my-listings/
+          - link "Inbox" [ref=f13e85] [cursor=pointer]:
+            - /url: /messages/inbox/
+        - generic [ref=f13e86]:
+          - heading "Categories" [level=6] [ref=f13e87]
+          - link "All Listings" [ref=f13e88] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=f13e89] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=f13e90] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=f13e91] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=f13e92] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=f13e93] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=f13e94] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=f13e95] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=f13e96] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=f13e97]:
+          - heading "Safety" [level=6] [ref=f13e98]
+          - link "Safety Tips" [ref=f13e99] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=f13e100] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+          - link "Contact Admin" [ref=f13e101] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+      - generic [ref=f13e102]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.
+  - link [ref=f13e103] [cursor=pointer]:
+    - /url: /messages/inbox/

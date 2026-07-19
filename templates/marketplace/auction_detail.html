@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}{{ auction.title }} - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="product-detail-gallery">
+            {% if auction.image %}
+                <img src="{{ auction.image.url }}" id="mainAuctionImage" alt="{{ auction.title }}">
+            {% elif auction.image2 %}
+                <img src="{{ auction.image2.url }}" id="mainAuctionImage" alt="{{ auction.title }}">
+            {% elif auction.image3 %}
+                <img src="{{ auction.image3.url }}" id="mainAuctionImage" alt="{{ auction.title }}">
+            {% else %}
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--gray-300);">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span style="font-size:var(--text-xs);color:var(--gray-400);">No image</span>
+                </div>
+            {% endif %}
+            {% if not auction.is_active %}
+                <div class="sold-overlay"><span>ENDED</span></div>
+            {% endif %}
+        </div>
+
+        {% if auction.image or auction.image2 or auction.image3 %}
+        <div class="thumb-strip">
+            {% if auction.image %}
+            <div class="thumb active" onclick="switchAuctionImage(this, '{{ auction.image.url }}')">
+                <img src="{{ auction.image.url }}" alt="">
+            </div>
+            {% endif %}
+            {% if auction.image2 %}
+            <div class="thumb {% if not auction.image %}active{% endif %}" onclick="switchAuctionImage(this, '{{ auction.image2.url }}')">
+                <img src="{{ auction.image2.url }}" alt="">
+            </div>
+            {% endif %}
+            {% if auction.image3 %}
+            <div class="thumb {% if not auction.image and not auction.image2 %}active{% endif %}" onclick="switchAuctionImage(this, '{{ auction.image3.url }}')">
+                <img src="{{ auction.image3.url }}" alt="">
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6 product-detail-info">
+        <div class="detail-category">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M12 9 2 21h20Z"/></svg>
+            Auction
+        </div>
+
+        <h2>{{ auction.title }}</h2>
+
+        <div class="meta-row">
+            <span class="meta-badge badge-date">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Posted {{ auction.created_at|date:"M d, Y" }}
+            </span>
+            {% if auction.ends_at %}
+            <span class="meta-badge badge-condition">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Ends {{ auction.ends_at|date:"M d, Y g:i A" }}
+            </span>
+            {% endif %}
+        </div>
+
+        <div class="price-tag">₹{{ top_amount }}</div>
+        <div class="text-muted small mb-3">
+            Starting price ₹{{ auction.starting_price }} · {{ bid_count }} bid{{ bid_count|pluralize }}
+        </div>
+
+        <hr class="detail-divider">
+
+        <div class="description">{{ auction.description }}</div>
+
+        <hr class="detail-divider">
+
+        <a href="{% url 'accounts:public_profile' auction.seller.student_id %}" class="seller-card">
+            <div class="seller-avatar">{{ auction.seller.full_name|first|upper }}</div>
+            <div class="seller-info">
+                <span class="seller-name">{{ auction.seller.full_name }}</span>
+                <span class="seller-sub">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    View profile
+                </span>
+            </div>
+            <span class="seller-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+        </a>
+
+        <div class="action-buttons">
+            {% if not auction.is_active %}
+                <div class="btn-sold-disabled">This auction has ended</div>
+            {% elif user.is_authenticated and user == auction.seller %}
+                <div class="btn-sold-disabled">You cannot bid on your own auction</div>
+            {% elif user.is_authenticated %}
+                <form method="POST" action="{% url 'marketplace:place_bid' auction.pk %}" class="bid-form">
+                    {% csrf_token %}
+                    <label class="form-label fw-semibold">Your bid amount (₹)</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <input type="number" name="amount" class="form-control" style="flex:1 1 180px;" step="0.01" min="{{ top_amount }}" placeholder="Enter more than ₹{{ top_amount }}" required>
+                        <button type="submit" class="btn btn--primary flex-shrink-0">Place Bid</button>
+                    </div>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={% url 'marketplace:auction_detail' auction.pk %}" class="btn btn--primary btn--lg btn--block">
+                    Login to Bid
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="mt-4">
+            <h5 class="fw-bold mb-3">Top Bids</h5>
+            {% for bid in top_bids %}
+            <div class="seller-card mb-2">
+                <div class="seller-avatar">{{ bid.bidder.full_name|first|upper }}</div>
+                <div class="seller-info">
+                    <span class="seller-name">{{ bid.bidder.full_name }}</span>
+                    <span class="seller-sub">{{ bid.created_at|timesince }} ago</span>
+                </div>
+                <strong class="text-primary-brand">₹{{ bid.amount }}</strong>
+            </div>
+            {% empty %}
+            {% include 'partials/_empty_state.html' with variant='gavel' extra_class='py-4' title='No bids yet' text='Be the first student to place a bid.' %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function switchAuctionImage(el, src) {
+        document.getElementById('mainAuctionImage').src = src;
+        document.querySelectorAll('.thumb').forEach(function(thumb) {
+            thumb.classList.remove('active');
+        });
+        el.classList.add('active');
+    }
+</script>
+{% endblock %}

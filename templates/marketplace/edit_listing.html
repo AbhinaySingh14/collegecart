@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit Listing - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="form-card">
+            <h2>✏️ Edit: {{ product.title }}</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title" class="form-control" required value="{{ product.title }}">
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Category</label>
+                        <select name="category" class="form-select" required>
+                            {% for value, label in form.fields.category.choices %}
+                                <option value="{{ value }}" {% if product.category_id == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Price (₹)</label>
+                        <input type="number" name="price" class="form-control" step="0.01" min="0" required value="{{ product.price }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Condition</label>
+                        <select name="condition" class="form-select">
+                            {% for value, label in form.fields.condition.choices %}
+                                <option value="{{ value }}" {% if product.condition == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="4" required>{{ product.description }}</textarea>
+                </div>
+
+                <!-- 3 Image Picker Cards — pre-filled -->
+                <label class="form-label d-block mb-2">
+                    Photos <small class="text-muted fw-normal">(tap a card to change, max 10MB each)</small>
+                </label>
+                {% include 'partials/_photo_picker.html' with slots=image_slots %}
+
+                {% include 'partials/_form_error_summary.html' %}
+                <button type="submit" class="btn btn--primary btn--block btn--lg">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/photo_picker.js' %}?v=10"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}{{ student.full_name }} - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Profile Card -->
+    <div class="col-md-4">
+        <div class="profile-header-card">
+            <div class="text-center">
+                {% if student.profile_picture %}
+                    <img src="{{ student.profile_picture.url }}" alt="{{ student.full_name }}" class="profile-avatar-img">
+                {% else %}
+                    <div class="profile-avatar">{{ student.full_name|first|upper }}</div>
+                {% endif %}
+                <h4>{{ student.full_name }}</h4>
+                <div class="profile-id-badge">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+                    {{ student.student_id }}
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="profile-stats profile-stats--single">
+                <div class="stat-tile">
+                    <span class="stat-number">{{ listings.count }}</span>
+                    <span class="stat-label">Active Listings</span>
+                </div>
+            </div>
+
+            <!-- Meta -->
+            {% if student.branch or student.current_year %}
+            <ul class="profile-meta-list">
+                {% if student.branch %}
+                <li>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    {{ student.branch }}{% if student.current_year %} · {{ student.get_current_year_display }}{% endif %}
+                </li>
+                {% elif student.current_year %}
+                <li>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    {{ student.get_current_year_display }}
+                </li>
+                {% endif %}
+            </ul>
+            {% endif %}
+
+            {% if user.is_authenticated and user != student %}
+            <div class="profile-actions">
+                <a href="{% url 'messaging:start_direct' student.student_id %}" class="btn btn--primary btn--block">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+                    Message
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Their Listings -->
+    <div class="col-md-8">
+        <div class="page-header mb-3">
+            <div>
+                <h5 style="font-weight:var(--fw-bold);margin:0;">Listings by {{ student.full_name }}</h5>
+                <span class="subtitle">{{ listings.count }} active listing{{ listings.count|pluralize }}</span>
+            </div>
+        </div>
+        <div class="product-grid">
+        {% for product in listings %}
+            {% include 'partials/_listing_card.html' with product=product show_seller=False icon_size=28 %}
+        {% empty %}
+            {% url 'marketplace:home' as home_url %}
+            {% with empty_text=student.full_name|add:" hasn't listed anything yet." %}
+            {% include 'partials/_empty_state.html' with variant='box' extra_class='grid-span-full' title='No active listings' text=empty_text cta_url=home_url cta_label='Browse other listings' %}
+            {% endwith %}
+        {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Register - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+
+    <!-- Brand panel -->
+    <div class="auth-brand">
+        <div class="auth-brand-logo">
+            <div class="brand-mark">GM</div>
+            <span class="brand-name">GBPIET Mart</span>
+        </div>
+        <div class="auth-brand-content">
+            <h2>Start buying and selling today</h2>
+            <p>Join hundreds of GBPIET students already using the marketplace.</p>
+            <ul class="auth-brand-features">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Takes less than a minute to join
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Verified campus community
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    List your first item for free
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="auth-form-panel">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <h2>Create an account</h2>
+                <p>Join your campus marketplace</p>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn--primary btn--lg btn--block">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

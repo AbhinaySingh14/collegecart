@@ -1,0 +1,27 @@
+{% comment %}
+Photo picker grid — up to 3 image slots with live preview + remove.
+Expects `slots` = iterable of (slot_name, slot_url) tuples; slot_url may be empty.
+Behaviour is driven by static/js/photo_picker.js.
+{% endcomment %}
+<div class="d-flex gap-3 mb-4 flex-wrap" id="photoPickerContainer">
+    {% for slot_name, slot_url in slots %}
+    <div class="pick-card-wrap {% if slot_url %}has-image{% endif %}" id="wrap_{{ slot_name }}">
+        <div class="pick-card" id="card_{{ slot_name }}">
+            <div id="icon_{{ slot_name }}" class="pick-icon {% if slot_url %}d-none{% endif %}">
+                <div class="plus">+</div>
+                <small>Add photo</small>
+            </div>
+            <img id="preview_{{ slot_name }}"
+                 src="{% if slot_url %}{{ slot_url }}{% else %}#{% endif %}"
+                 class="{% if not slot_url %}d-none {% endif %}position-absolute w-100 h-100"
+                 style="object-fit:cover;top:0;left:0;z-index:1;">
+            <input type="file" name="{{ slot_name }}" id="input_{{ slot_name }}" accept="image/*"
+                   data-preview="preview_{{ slot_name }}" data-icon="icon_{{ slot_name }}" data-wrap="wrap_{{ slot_name }}"
+                   style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2;">
+        </div>
+        <button type="button" class="pick-remove" data-input="input_{{ slot_name }}" aria-label="Remove image">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+        </button>
+    </div>
+    {% endfor %}
+</div>

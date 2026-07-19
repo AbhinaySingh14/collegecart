@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Auctions - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Live Auctions</h2>
+        <span class="subtitle">{{ auctions|length }} active auction{{ auctions|length|pluralize }}</span>
+    </div>
+    {% if user.is_authenticated %}
+    <a href="{% url 'marketplace:create_auction' %}" class="btn btn--outline primary">+ Create Auction</a>
+    {% else %}
+    <a href="{% url 'accounts:login' %}" class="btn btn--outline primary">Login to Create</a>
+    {% endif %}
+</div>
+
+<div class="product-grid">
+    {% for auction in auctions %}
+    <div class="product-card">
+        <a href="{% url 'marketplace:auction_detail' auction.pk %}" class="card-img-link">
+            <div class="card-img-wrap">
+                {% if auction.image %}
+                    <img src="{{ auction.image.url }}" alt="{{ auction.title }}">
+                {% elif auction.image2 %}
+                    <img src="{{ auction.image2.url }}" alt="{{ auction.title }}">
+                {% elif auction.image3 %}
+                    <img src="{{ auction.image3.url }}" alt="{{ auction.title }}">
+                {% else %}
+                    <div class="no-image">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <span>No image</span>
+                    </div>
+                {% endif %}
+                <span class="condition-badge badge--auction">Live Auction</span>
+            </div>
+        </a>
+        <div class="card-body">
+            <div class="card-category">
+                {% if auction.ends_at %}Ends {{ auction.ends_at|date:"M d, g:i A" }}{% else %}No end time set{% endif %}
+            </div>
+            <h3 class="card-title">
+                <a href="{% url 'marketplace:auction_detail' auction.pk %}">{{ auction.title }}</a>
+            </h3>
+            <div class="card-row">
+                <span class="card-price">₹{{ auction.current_bid|default:auction.starting_price }}</span>
+                <span class="time-ago">{{ auction.bids.count }} bid{{ auction.bids.count|pluralize }}</span>
+            </div>
+        </div>
+        <div class="card-seller">
+            <span class="avatar-initials">{{ auction.seller.full_name|first|upper }}</span>
+            <span class="seller-name-text">{{ auction.seller.full_name }}</span>
+        </div>
+    </div>
+    {% empty %}
+    {% if user.is_authenticated %}
+    {% url 'marketplace:create_auction' as create_url %}
+    {% include 'partials/_empty_state.html' with variant='gavel' extra_class='grid-span-full' title='No live auctions yet' text='Create an auction and let students bid on your item.' cta_url=create_url cta_label='Create Auction' cta_plus=1 %}
+    {% else %}
+    {% url 'accounts:login' as login_url %}
+    {% include 'partials/_empty_state.html' with variant='gavel' extra_class='grid-span-full' title='No live auctions yet' text='Create an auction and let students bid on your item.' cta_url=login_url cta_label='Login to Create' %}
+    {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}

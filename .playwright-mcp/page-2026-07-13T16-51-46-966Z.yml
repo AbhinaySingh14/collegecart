@@ -1,0 +1,100 @@
+- generic [active] [ref=f11e1]:
+  - navigation [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - link "GM GBPIET Mart" [ref=f11e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f11e5]: GM
+        - text: GBPIET Mart
+      - list [ref=f11e7]:
+        - listitem [ref=f11e8]:
+          - link "Auctions" [ref=f11e9] [cursor=pointer]:
+            - /url: /auctions/
+        - listitem [ref=f11e13]:
+          - link "Requests" [ref=f11e14] [cursor=pointer]:
+            - /url: /demands/
+        - listitem [ref=f11e17]:
+          - link "Listings" [ref=f11e18] [cursor=pointer]:
+            - /url: /my-listings/
+        - listitem [ref=f11e24]:
+          - link "Profile" [ref=f11e25] [cursor=pointer]:
+            - /url: /accounts/profile/
+        - listitem [ref=f11e29]:
+          - link "Logout" [ref=f11e30] [cursor=pointer]:
+            - /url: /accounts/logout/
+        - listitem [ref=f11e34]
+        - listitem [ref=f11e35]:
+          - link "Post a listing" [ref=f11e36] [cursor=pointer]:
+            - /url: /listing/new/
+  - main [ref=f11e38]:
+    - generic [ref=f11e39]:
+      - generic [ref=f11e40]:
+        - generic [ref=f11e41]: 🔐
+        - heading "Welcome back" [level=2] [ref=f11e42]
+        - paragraph [ref=f11e43]: Sign in to your GBPIET Mart account
+      - generic [ref=f11e44]:
+        - paragraph [ref=f11e45]:
+          - generic [ref=f11e46]: "Student ID:"
+          - textbox "Student ID:" [ref=f11e47]
+        - paragraph [ref=f11e48]:
+          - generic [ref=f11e49]: "Password:"
+          - textbox "Password:" [ref=f11e50]
+        - button "Sign In" [ref=f11e51] [cursor=pointer]
+      - generic [ref=f11e52]:
+        - text: Don't have an account?
+        - link "Register" [ref=f11e53] [cursor=pointer]:
+          - /url: /accounts/register/
+  - contentinfo [ref=f11e54]:
+    - generic [ref=f11e55]:
+      - generic [ref=f11e56]:
+        - generic [ref=f11e57]:
+          - heading "GBPIET Mart" [level=6] [ref=f11e58]
+          - paragraph [ref=f11e59]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=f11e60]:
+          - heading "Browse" [level=6] [ref=f11e61]
+          - link "All Listings" [ref=f11e62] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=f11e63] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=f11e64] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=f11e65] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=f11e66]:
+          - heading "Account" [level=6] [ref=f11e67]
+          - link "My Profile" [ref=f11e68] [cursor=pointer]:
+            - /url: /accounts/profile/
+          - link "My listings" [ref=f11e69] [cursor=pointer]:
+            - /url: /my-listings/
+          - link "Inbox" [ref=f11e70] [cursor=pointer]:
+            - /url: /messages/inbox/
+        - generic [ref=f11e71]:
+          - heading "Categories" [level=6] [ref=f11e72]
+          - link "All Listings" [ref=f11e73] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=f11e74] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=f11e75] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=f11e76] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=f11e77] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=f11e78] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=f11e79] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=f11e80] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=f11e81] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=f11e82]:
+          - heading "Safety" [level=6] [ref=f11e83]
+          - link "Safety Tips" [ref=f11e84] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=f11e85] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+          - link "Contact Admin" [ref=f11e86] [cursor=pointer]:
+            - /url: /messages/contact-admin/
+      - generic [ref=f11e87]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.
+  - link [ref=f11e88] [cursor=pointer]:
+    - /url: /messages/inbox/

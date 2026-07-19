@@ -1,0 +1,90 @@
+- generic [active] [ref=f3e1]:
+  - navigation [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "GM GBPIET Mart" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e5]: GM
+        - text: GBPIET Mart
+      - list [ref=f3e7]:
+        - listitem [ref=f3e8]:
+          - link "Login" [ref=f3e9] [cursor=pointer]:
+            - /url: /accounts/login/
+        - listitem [ref=f3e15]:
+          - link "Register" [ref=f3e16] [cursor=pointer]:
+            - /url: /accounts/register/
+  - main [ref=f3e22]:
+    - generic [ref=f3e23]:
+      - generic [ref=f3e24]:
+        - heading "Live Auctions" [level=2] [ref=f3e25]
+        - text: 1 active auction
+      - link "Login to Create" [ref=f3e26] [cursor=pointer]:
+        - /url: /accounts/login/
+    - generic [ref=f3e28]:
+      - link "📷 No Image LIVE AUCTION" [ref=f3e29] [cursor=pointer]:
+        - /url: /auction/1/
+        - generic [ref=f3e30]:
+          - generic [ref=f3e31]: 📷 No Image
+          - generic [ref=f3e32]: LIVE AUCTION
+      - generic [ref=f3e33]:
+        - generic [ref=f3e34]: Ends Jul 18, 2026 1:36 AM
+        - heading [level=5] [ref=f3e35]:
+          - link "Scientific calculator" [ref=f3e36] [cursor=pointer]:
+            - /url: /auction/1/
+        - generic [ref=f3e37]: ₹560.00
+        - paragraph [ref=f3e38]: 900ms
+      - generic [ref=f3e39]:
+        - generic [ref=f3e40]:
+          - generic [ref=f3e41]: A
+          - text: Abhinay singh
+        - generic [ref=f3e42]: 2 bids
+  - contentinfo [ref=f3e43]:
+    - generic [ref=f3e44]:
+      - generic [ref=f3e45]:
+        - generic [ref=f3e46]:
+          - heading "GBPIET Mart" [level=6] [ref=f3e47]
+          - paragraph [ref=f3e48]: A campus marketplace for posting items, finding used goods, and starting conversations with other students.
+        - generic [ref=f3e49]:
+          - heading "Browse" [level=6] [ref=f3e50]
+          - link "All Listings" [ref=f3e51] [cursor=pointer]:
+            - /url: /
+          - link "Auctions" [ref=f3e52] [cursor=pointer]:
+            - /url: /auctions/
+          - link "Books" [ref=f3e53] [cursor=pointer]:
+            - /url: /?category=books
+          - link "Electronics" [ref=f3e54] [cursor=pointer]:
+            - /url: /?category=electronics
+        - generic [ref=f3e55]:
+          - heading "Account" [level=6] [ref=f3e56]
+          - link "Login" [ref=f3e57] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Register" [ref=f3e58] [cursor=pointer]:
+            - /url: /accounts/register/
+        - generic [ref=f3e59]:
+          - heading "Categories" [level=6] [ref=f3e60]
+          - link "All Listings" [ref=f3e61] [cursor=pointer]:
+            - /url: /
+          - link "ELECTRONICS" [ref=f3e62] [cursor=pointer]:
+            - /url: /?category=electronics
+          - link "CLOTHING" [ref=f3e63] [cursor=pointer]:
+            - /url: /?category=clothing
+          - link "FOOTWEAR" [ref=f3e64] [cursor=pointer]:
+            - /url: /?category=footwear
+          - link "SPORT AND FITNESS" [ref=f3e65] [cursor=pointer]:
+            - /url: /?category=sport-and-fitness
+          - link "HOSTEL ESSENTIALS" [ref=f3e66] [cursor=pointer]:
+            - /url: /?category=hostel-essentials
+          - link "BOOKS AND NOTES" [ref=f3e67] [cursor=pointer]:
+            - /url: /?category=books-and-notes
+          - link "OTHER" [ref=f3e68] [cursor=pointer]:
+            - /url: /?category=other
+          - link "STATIONERY" [ref=f3e69] [cursor=pointer]:
+            - /url: /?category=stationery
+        - generic [ref=f3e70]:
+          - heading "Safety" [level=6] [ref=f3e71]
+          - link "Safety Tips" [ref=f3e72] [cursor=pointer]:
+            - /url: /safety-tips/
+          - link "Report an Issue" [ref=f3e73] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+          - link "Contact Admin" [ref=f3e74] [cursor=pointer]:
+            - /url: /accounts/login/?next=/messages/contact-admin/
+      - generic [ref=f3e75]: © 2026 GBPIET Mart. Built for student-to-student buying and selling.

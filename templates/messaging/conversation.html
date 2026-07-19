@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+{% block title %}Conversation - GBPIET Mart{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <a href="{% url 'accounts:public_profile' other.student_id %}" class="chat-user">
+                    <div class="chat-avatar">{{ other.full_name|first|upper }}</div>
+                    <div>
+                        <h6>{{ other.full_name }}</h6>
+                        <small>View Profile →</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Auto-delete notice -->
+            <div class="chat-notice">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                Messages are automatically deleted after 7 days
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="messages-container">
+                {% for msg in chat_messages %}
+                <div class="msg-row {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
+                    <div class="msg-bubble {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
+                        {% if msg.product %}
+                        <!-- Forwarded listing card -->
+                        <div class="forwarded-label">Forwarded</div>
+                        <a href="{% url 'marketplace:product_detail' msg.product.pk %}" class="forwarded-card-link">
+                            <div class="forwarded-card">
+                                <div class="forwarded-card-img">
+                                    {% if msg.product.image %}
+                                        <img src="{{ msg.product.image.url }}" alt="{{ msg.product.title }}">
+                                    {% else %}
+                                        <div class="forwarded-card-placeholder">Photo</div>
+                                    {% endif %}
+                                </div>
+                                <div class="forwarded-card-body">
+                                    <div class="forwarded-card-title">{{ msg.product.title }}</div>
+                                    <div class="forwarded-card-price">₹{{ msg.product.price }}</div>
+                                    <div class="forwarded-card-meta">{{ msg.product.category }} • {{ msg.product.get_condition_display }}</div>
+                                </div>
+                            </div>
+                        </a>
+                        <p class="mt-2">{{ msg.body }}</p>
+                        {% else %}
+                        <p>{{ msg.body }}</p>
+                        {% endif %}
+                        <span class="msg-time">{{ msg.timestamp|time:"H:i" }}</span>
+                        {% if msg.pk in deletable_message_ids %}
+                        <form method="POST" action="{% url 'messaging:delete_message' msg.pk %}" class="delete-message-form">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-message-btn" title="Delete message" aria-label="Delete message">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18"></path>
+                                    <path d="M8 6V4h8v2"></path>
+                                    <path d="M19 6l-1 14H6L5 6"></path>
+                                    <path d="M10 11v5"></path>
+                                    <path d="M14 11v5"></path>
+                                </svg>
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="chat-empty">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <p>No messages yet. Say hello!</p>
+                </div>
+                {% endfor %}
+                <div id="messages-end"></div>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-area">
+                <form id="message-form" method="POST">
+                    {% csrf_token %}
+                    {% if pending_product %}
+                    <div class="pending-attachment" id="pending-attachment">
+                        <a href="{% url 'marketplace:product_detail' pending_product.pk %}" class="forwarded-card-link">
+                            <div class="forwarded-card">
+                                <div class="forwarded-card-img">
+                                    {% if pending_product.image %}
+                                        <img src="{{ pending_product.image.url }}" alt="{{ pending_product.title }}">
+                                    {% else %}
+                                        <div class="forwarded-card-placeholder">Photo</div>
+                                    {% endif %}
+                                </div>
+                                <div class="forwarded-card-body">
+                                    <div class="forwarded-card-title">{{ pending_product.title }}</div>
+                                    <div class="forwarded-card-price">₹{{ pending_product.price }}</div>
+                                    <div class="forwarded-card-meta">{{ pending_product.category }} • {{ pending_product.get_condition_display }}</div>
+                                </div>
+                            </div>
+                        </a>
+                        <input type="hidden" id="attachment-input" name="product" value="{{ pending_product.pk }}">
+                    </div>
+                    {% endif %}
+                    <div class="input-group-chat">
+                        <input type="text" id="message-input" name="body"
+                               placeholder="Type a message..." required autocomplete="off">
+                        <button type="submit" class="btn-send">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <button onclick="history.back()" class="btn btn--ghost btn--sm mt-2" style="background:none;border:none;padding:0;color:var(--gray-500);">← Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const form = document.getElementById('message-form');
+    const input = document.getElementById('message-input');
+    const container = document.getElementById('messages-container');
+    const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+    const attachmentInput = document.getElementById('attachment-input');
+    const pendingAttachment = document.getElementById('pending-attachment');
+    const sendBtn = form.querySelector('.btn-send');
+
+    // Scroll to bottom on load
+    container.scrollTop = container.scrollHeight;
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const body = input.value.trim();
+        if (!body) return;
+
+        if (sendBtn) sendBtn.classList.add('is-sending');
+
+        const params = new URLSearchParams();
+        params.set('body', body);
+        if (attachmentInput && attachmentInput.value) {
+            params.set('product', attachmentInput.value);
+        }
+
+        fetch(window.location.pathname, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: params.toString()
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                const msgRow = document.createElement('div');
+                msgRow.className = 'msg-row sent';
+
+                const bubble = document.createElement('div');
+                bubble.className = 'msg-bubble sent';
+
+                if (data.product) {
+                    const label = document.createElement('div');
+                    label.className = 'forwarded-label';
+                    label.textContent = 'Forwarded';
+
+                    const link = document.createElement('a');
+                    link.className = 'forwarded-card-link';
+                    link.href = data.product.url;
+
+                    const card = document.createElement('div');
+                    card.className = 'forwarded-card';
+
+                    const imgWrap = document.createElement('div');
+                    imgWrap.className = 'forwarded-card-img';
+                    if (data.product.image) {
+                        const img = document.createElement('img');
+                        img.src = data.product.image;
+                        img.alt = data.product.title;
+                        imgWrap.appendChild(img);
+                    } else {
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'forwarded-card-placeholder';
+                        placeholder.textContent = 'Photo';
+                        imgWrap.appendChild(placeholder);
+                    }
+
+                    const cardBody = document.createElement('div');
+                    cardBody.className = 'forwarded-card-body';
+
+                    const title = document.createElement('div');
+                    title.className = 'forwarded-card-title';
+                    title.textContent = data.product.title;
+
+                    const price = document.createElement('div');
+                    price.className = 'forwarded-card-price';
+                    price.textContent = '₹' + data.product.price;
+
+                    const meta = document.createElement('div');
+                    meta.className = 'forwarded-card-meta';
+                    meta.textContent = data.product.category + ' • ' + data.product.condition;
+
+                    cardBody.appendChild(title);
+                    cardBody.appendChild(price);
+                    cardBody.appendChild(meta);
+                    card.appendChild(imgWrap);
+                    card.appendChild(cardBody);
+                    link.appendChild(card);
+                    bubble.appendChild(label);
+                    bubble.appendChild(link);
+                }
+
+                const bodyP = document.createElement('p');
+                bodyP.textContent = data.body;
+
+                const timeSmall = document.createElement('span');
+                timeSmall.className = 'msg-time';
+                timeSmall.textContent = data.timestamp;
+
+                bubble.appendChild(bodyP);
+                bubble.appendChild(timeSmall);
+
+                if (data.can_delete && data.delete_url) {
+                    const deleteForm = document.createElement('form');
+                    deleteForm.method = 'POST';
+                    deleteForm.action = data.delete_url;
+                    deleteForm.className = 'delete-message-form';
+
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrfmiddlewaretoken';
+                    csrfInput.value = csrfToken;
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'submit';
+                    deleteBtn.className = 'delete-message-btn';
+                    deleteBtn.title = 'Delete message';
+                    deleteBtn.setAttribute('aria-label', 'Delete message');
+                    deleteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5"></path><path d="M14 11v5"></path></svg>';
+
+                    deleteForm.appendChild(csrfInput);
+                    deleteForm.appendChild(deleteBtn);
+                    bubble.appendChild(deleteForm);
+                }
+
+                msgRow.appendChild(bubble);
+
+                // Smooth fade/slide-in for the newly sent message.
+                msgRow.style.opacity = '0';
+                msgRow.style.transform = 'translateY(8px)';
+                msgRow.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                document.getElementById('messages-end').before(msgRow);
+                requestAnimationFrame(function () {
+                    msgRow.style.opacity = '1';
+                    msgRow.style.transform = 'translateY(0)';
+                });
+                input.value = '';
+                if (attachmentInput) {
+                    attachmentInput.value = '';
+                }
+                if (pendingAttachment) {
+                    pendingAttachment.remove();
+                }
+                if (window.location.search) {
+                    window.history.replaceState({}, '', window.location.pathname);
+                }
+                container.scrollTop = container.scrollHeight;
+            }
+        })
+        .catch(() => {
+            // Fallback: submit normally if AJAX fails
+            form.submit();
+        })
+        .finally(() => {
+            if (sendBtn) sendBtn.classList.remove('is-sending');
+        });
+    });
+</script>
+{% endblock %}
